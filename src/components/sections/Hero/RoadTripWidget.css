@@ -1,0 +1,297 @@
+.roadtrip-widget {
+  width: 450px;
+  height: 300px;
+  max-width: 92vw;
+  margin: 40px auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 2px solid #d4a838;
+  border-radius: 18px;
+  background: #080806;
+  box-shadow: 0 18px 50px rgba(184, 134, 11, 0.18);
+
+  scrollbar-color: #b8860b #16150f;
+  scrollbar-width: thin;
+
+  /* Connects all animations to this widget's scrollbar */
+  scroll-timeline-name: --roadtrip-scroll;
+  scroll-timeline-axis: block;
+}
+
+/* Creates enough vertical scrolling space */
+.roadtrip-widget::after {
+  content: "";
+  display: block;
+  height: 1300px;
+}
+
+.roadtrip-widget::-webkit-scrollbar {
+  width: 7px;
+}
+
+.roadtrip-widget::-webkit-scrollbar-track {
+  background: #16150f;
+}
+
+.roadtrip-widget::-webkit-scrollbar-thumb {
+  background: #b8860b;
+  border-radius: 20px;
+}
+
+/* Fixed scene while the user scrolls inside the widget */
+.roadtrip-scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  perspective: 220px;
+  perspective-origin: 50% 57%;
+  transform-style: preserve-3d;
+}
+
+/* Sky */
+.roadtrip-sky,
+.roadtrip-content {
+  position: absolute;
+  inset: 0;
+}
+
+.roadtrip-sky {
+  background: linear-gradient(
+    to top,
+    #493516 0%,
+    #21190f 50%,
+    #080806 100%
+  );
+}
+
+.scroll-down {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 10;
+  color: #f6dc87;
+  font-family: "Fira Code", monospace;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: scrollHintBounce 1.8s ease-in-out infinite;
+}
+
+.scroll-down h1 {
+  margin: 0;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes scrollHintBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+.roadtrip-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 16%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 25% 33%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 44% 14%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 63% 28%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 77% 12%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 91% 35%, #fff 0 1px, transparent 1.5px);
+}
+
+/* Mountains at the road horizon */
+.roadtrip-mountains {
+  position: absolute;
+  bottom: 35%;
+  width: 100%;
+  height: 40%;
+  background: #15110d;
+  clip-path: polygon(
+    0 100%,
+    0 70%,
+    11% 42%,
+    22% 72%,
+    37% 18%,
+    53% 68%,
+    67% 31%,
+    78% 70%,
+    90% 36%,
+    100% 72%,
+    100% 100%
+  );
+}
+
+/* Moving 3D road */
+.roadtrip-road {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  z-index: 1;
+  width: 88%;
+  height: 175%;
+  transform: translateX(-50%) rotateX(68deg);
+  transform-origin: top center;
+
+  /* Side road borders + fast moving dashed centre line + asphalt */
+  background:
+    linear-gradient(
+      to right,
+      transparent 0 2.5%,
+      rgba(246, 220, 135, 0.8) 2.5% 3.2%,
+      transparent 3.2% 96.8%,
+      rgba(246, 220, 135, 0.8) 96.8% 97.5%,
+      transparent 97.5%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 34px,
+      #f6dc87 34px 58px,
+      transparent 58px 112px
+    ) center top / 6px 112px repeat-y,
+    linear-gradient(to right, #1f1d1b, #39342e 50%, #1f1d1b);
+
+  clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+  will-change: background-position;
+
+  animation: roadMove 1s linear both;
+  animation-timeline: --roadtrip-scroll;
+  animation-range: 0% 100%;
+}
+
+@keyframes roadMove {
+  from {
+    background-position: center center, center 0, center center;
+  }
+
+  to {
+    background-position: center center, center 1800px, center center;
+  }
+}
+
+/* Portfolio cards */
+.roadtrip-content {
+  z-index: 2;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.roadtrip-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(295px, 72%);
+  padding: 16px 18px;
+  border: 1px solid rgba(212, 168, 56, 0.72);
+  border-radius: 12px;
+  background: rgba(18, 15, 10, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  transform: translate3d(-50%, 100%, -300px) rotateY(38deg);
+
+  animation: showRoadtripCard 1s linear both;
+  animation-timeline: --roadtrip-scroll;
+}
+
+.roadtrip-card h2 {
+  margin: 0 0 8px;
+  color: #f6dc87;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.roadtrip-card p {
+  margin: 0;
+  color: #ece2cd;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.roadtrip-card-1 {
+  animation-range: 0% 25%;
+}
+
+.roadtrip-card-2 {
+  animation-range: 25% 50%;
+}
+
+.roadtrip-card-3 {
+  animation-range: 50% 75%;
+}
+
+.roadtrip-card-4 {
+  animation-range: 75% 100%;
+}
+
+@keyframes showRoadtripCard {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 100%, -300px) rotateY(38deg);
+  }
+
+  20%,
+  76% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) rotateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -190%, 80px) rotateY(-18deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .roadtrip-widget {
+    width: 330px;
+    max-width: 86vw;
+    height: 240px;
+    margin: 24px auto;
+    border-radius: 14px;
+  }
+
+  .roadtrip-scene {
+    height: 240px;
+  }
+
+  .roadtrip-widget::after {
+    height: 1000px;
+  }
+
+  .roadtrip-card {
+    width: min(235px, 76%);
+    padding: 12px 13px;
+    border-radius: 10px;
+  }
+
+  .roadtrip-card h2 {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+  }
+
+  .roadtrip-card p {
+    font-size: 0.65rem;
+    line-height: 1.45;
+  }
+
+  .scroll-down {
+    right: 11px;
+    bottom: 9px;
+  }
+
+  .scroll-down h1 {
+    font-size: 0.5rem;
+  }
+}

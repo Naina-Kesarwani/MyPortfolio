@@ -1,0 +1,806 @@
+.skills-section {
+  --skills-bg: #f5efe6;
+  --skills-text: #2a241a;
+  --skills-muted: #6a5f4a;
+  --skills-gold: #b8860b;
+  --desk-bg: #ead8c4;
+  --desk-line: rgba(101, 75, 41, 0.08);
+  --popup-bg: rgba(19, 17, 14, 0.96);
+  --popup-text: #fff8e8;
+
+  padding: 110px 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(212, 168, 56, 0.16), transparent 23%),
+    var(--skills-bg);
+  color: var(--skills-text);
+  transition: background 0.35s ease, color 0.35s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease, background 0.35s ease, color 0.35s ease;
+}
+
+.skills-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-theme="dark"] .skills-section {
+  --skills-bg: #1a170f;
+  --skills-text: #f2ebe0;
+  --skills-muted: #b8a88a;
+  --skills-gold: #d4a838;
+  --desk-bg: #2a2117;
+  --desk-line: rgba(255, 226, 166, 0.06);
+  --popup-bg: rgba(8, 8, 7, 0.97);
+  --popup-text: #f7efd9;
+
+  background:
+    radial-gradient(circle at 15% 15%, rgba(212, 168, 56, 0.12), transparent 25%),
+    var(--skills-bg);
+}
+
+/* Heading animations */
+.skills-heading {
+  width: min(1100px, 90%);
+  margin: 0 auto 52px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+.is-visible .skills-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skills-heading p {
+  margin: 0 0 12px;
+  color: var(--skills-gold);
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.skills-heading h2 {
+  margin: 0;
+  color: var(--skills-text);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 5.1rem);
+  line-height: 1;
+}
+
+.skills-heading span {
+  display: block;
+  max-width: 600px;
+  margin: 18px auto 0;
+  color: var(--skills-muted);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.skills-desk {
+  position: relative;
+  width: min(1500px, 94%);
+  min-height: 690px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 12px solid rgba(255, 255, 255, 0.65);
+  border-radius: 32px;
+  background-color: var(--desk-bg);
+  box-shadow: 0 22px 55px rgba(72, 48, 19, 0.18);
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.is-visible .skills-desk {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-theme="dark"] .skills-desk {
+  border-color: rgba(242, 235, 224, 0.08);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.38);
+}
+
+.desk-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--desk-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Individual desk items - staggered animation */
+.desk-item {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.25s ease;
+  transition-delay: var(--delay, 0s);
+}
+
+.is-visible .desk-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger delays for each item */
+.desk-item-languages { --delay: 0.4s; }
+.desk-item-frontend { --delay: 0.55s; }
+.desk-item-backend { --delay: 0.7s; }
+.desk-item-database { --delay: 0.85s; }
+.desk-item-tools { --delay: 1.0s; }
+.desk-item-learning { --delay: 1.15s; }
+
+.desk-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(8px 10px 0 rgba(69, 49, 29, 0.24));
+  transition: filter 0.25s ease;
+  user-select: none;
+}
+
+.desk-item:hover img,
+.desk-item:focus-visible img,
+.desk-item.is-active img {
+  animation: desk-sketch-wiggle 0.45s ease-in-out infinite;
+  filter: drop-shadow(10px 13px 0 rgba(69, 49, 29, 0.3));
+}
+
+.desk-item:focus-visible {
+  border-radius: 14px;
+  outline: 3px dashed var(--skills-gold);
+  outline-offset: 7px;
+}
+
+@keyframes desk-sketch-wiggle {
+  0%,
+  100% {
+    transform: rotate(-1deg) translate(0, 0);
+  }
+
+  25% {
+    transform: rotate(1.2deg) translate(2px, -2px);
+  }
+
+  50% {
+    transform: rotate(-1.3deg) translate(-2px, 1px);
+  }
+
+  75% {
+    transform: rotate(0.8deg) translate(1px, 2px);
+  }
+}
+
+/* Object locations */
+.desk-item-languages {
+  top: 25%;
+  left: 8%;
+  width: 19%;
+  height: 27%;
+}
+
+.desk-item-frontend {
+  top: 20%;
+  left: 36%;
+  width: 27%;
+  height: 30%;
+}
+
+.desk-item-backend {
+   top: 23%;
+  right: 10%;
+  width: 15%;
+  height: 24%;
+}
+
+.desk-item-database {
+   top: 51%;
+  right: 10%;
+  width: 16%;
+  height: 26%;
+}
+
+.desk-item-tools {
+ bottom: 12%;
+  left: 15%;
+  width: 16%;
+  height: 19%;
+}
+
+.desk-item-learning {
+  bottom: 15%;
+  left: 44%;
+  width: 17%;
+  height: 19%;
+}
+
+/* Skill information cards */
+.skill-popup {
+  position: absolute;
+  z-index: 10;
+  width: 230px;
+  padding: 18px 19px;
+  visibility: hidden;
+  border: 2px solid var(--popup-accent);
+  border-radius: 16px;
+  background: var(--popup-bg);
+  box-shadow: 8px 10px 0 color-mix(in srgb, var(--popup-accent) 20%, transparent);
+  color: var(--popup-text);
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transform: translateY(12px) scale(0.95);
+  transition:
+    opacity 0.23s ease,
+    transform 0.23s ease,
+    visibility 0.23s ease;
+}
+
+.desk-item:hover .skill-popup,
+.desk-item:focus-visible .skill-popup,
+.desk-item.is-active .skill-popup {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.skill-popup-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--popup-accent);
+  font-family: "Fira Code", monospace;
+  font-size: 0.91rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.skill-popup-title span {
+  font-size: 1rem;
+}
+
+.skill-popup-line {
+  height: 1px;
+  margin: 12px 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.24);
+}
+
+.skill-popup ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-popup li {
+  color: var(--popup-text);
+  font-family: "Fira Code", monospace;
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.skill-popup li::before {
+  margin-right: 8px;
+  color: var(--popup-accent);
+  content: "✦";
+}
+
+.popup-gold {
+  --popup-accent: #e7b529;
+}
+
+.popup-blue {
+  --popup-accent: #27d4ed;
+}
+
+.popup-purple {
+  --popup-accent: #a98cff;
+}
+
+.popup-green {
+  --popup-accent: #38d887;
+}
+
+.popup-orange {
+  --popup-accent: #ff9b46;
+}
+
+.popup-pink {
+  --popup-accent: #df8cff;
+}
+
+/* Different popup positions */
+.desk-item-languages .skill-popup {
+  top: -10%;
+  left: 68%;
+}
+
+.desk-item-frontend .skill-popup {
+  top: -12%;
+  left: 8%;
+}
+
+.desk-item-backend .skill-popup {
+  top: -8%;
+  right: 72%;
+}
+
+.desk-item-database .skill-popup {
+  top: -5%;
+  right: 72%;
+}
+
+.desk-item-tools .skill-popup {
+  bottom: 58%;
+  left: 55%;
+}
+
+.desk-item-learning .skill-popup {
+  bottom: 62%;
+  left: 38%;
+}
+
+/* Corner cards animation */
+.desk-corner-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 150px;
+  padding: 13px 15px;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 248, 232, 0.72);
+  box-shadow: 5px 6px 0 rgba(73, 51, 24, 0.14);
+  color: #5c4524;
+  font-family: "Fira Code", monospace;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  opacity: 0;
+  transform: translateY(20px) rotate(-2deg) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  transition-delay: 0.3s;
+}
+
+.is-visible .desk-corner-card {
+  opacity: 1;
+  transform: translateY(0) rotate(-2deg) scale(1);
+}
+
+.is-visible .desk-corner-card-right {
+  transform: translateY(0) rotate(2deg) scale(1);
+}
+
+[data-theme="dark"] .desk-corner-card {
+  border-color: rgba(212, 168, 56, 0.3);
+  background: rgba(38, 30, 19, 0.8);
+  color: #e9d8ad;
+  box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.desk-corner-card span {
+  color: var(--skills-gold);
+  font-size: 0.63rem;
+  font-weight: 800;
+}
+
+.desk-corner-card strong {
+  font-size: 0.76rem;
+}
+
+.desk-corner-card small {
+  color: var(--skills-muted);
+  font-size: 0.57rem;
+}
+
+.desk-corner-card-left {
+  top: 7%;
+  left: 8%;
+}
+
+.desk-corner-card-right {
+  top: 8%;
+  right: 8%;
+  transform: rotate(2deg);
+}
+
+/* Decorative labels animation */
+.desk-label {
+  position: absolute;
+  z-index: 1;
+  color: var(--skills-muted);
+  font-family: "Fira Code", monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.6s ease, transform 0.6s ease, color 0.3s ease;
+  transition-delay: 0.5s;
+}
+
+.is-visible .desk-label {
+  opacity: 0.65;
+  transform: translateY(0);
+}
+
+.desk-label-top {
+  top: 12%;
+  left: 37%;
+}
+
+.desk-label-bottom {
+  bottom: 40%;
+  left: 42%;
+  color: #b25ee1;
+}
+
+/* Small decorative doodles in open spaces */
+.desk-sparkle {
+  position: absolute;
+  z-index: 1;
+  color: var(--skills-gold);
+  font-size: 1.6rem;
+  opacity: 0.42;
+  animation: deskSparkle 3s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 13%;
+  left: 31%;
+}
+
+.sparkle-two {
+  top: 61%;
+  left: 31%;
+  animation-delay: 0.8s;
+}
+
+.sparkle-three {
+  right: 31%;
+  bottom: 13%;
+  animation-delay: 1.5s;
+}
+
+@keyframes deskSparkle {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: scale(1.12) rotate(12deg);
+    opacity: 0.72;
+  }
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .skills-section {
+    padding: 90px 18px;
+  }
+
+  .skills-heading {
+    width: min(92%, 750px);
+    margin-bottom: 42px;
+  }
+
+  .skills-heading h2 {
+    font-size: clamp(2rem, 6vw, 3.8rem);
+  }
+
+  .skills-heading span {
+    max-width: 540px;
+    font-size: 0.9rem;
+  }
+
+  .skills-desk {
+    width: min(96%, 850px);
+    min-height: 680px;
+    border-width: 9px;
+    border-radius: 26px;
+  }
+
+  .desk-item-languages {
+    left: 4%;
+    width: 21%;
+  }
+
+  .desk-item-frontend {
+    left: 31%;
+    width: 31%;
+  }
+
+  .desk-item-backend {
+    right: 4%;
+    width: 18%;
+  }
+
+  .desk-item-database {
+    right: 4%;
+    width: 19%;
+  }
+
+  .desk-item-tools {
+    left: 10%;
+    width: 20%;
+  }
+
+  .desk-item-learning {
+    left: 40%;
+    width: 21%;
+  }
+
+  .skill-popup {
+    width: 195px;
+    padding: 15px 16px;
+  }
+
+  .skill-popup-title {
+    font-size: 0.82rem;
+  }
+
+  .skill-popup li {
+    font-size: 0.7rem;
+  }
+
+  .desk-corner-card {
+    width: 130px;
+    padding: 11px 12px;
+  }
+
+  .desk-corner-card-left {
+    left: 5%;
+  }
+
+  .desk-corner-card-right {
+    right: 5%;
+  }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 720px) {
+  .skills-section {
+    padding: 70px 12px;
+    overflow: hidden;
+  }
+
+  .skills-heading {
+    width: 100%;
+    max-width: 520px;
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .skills-heading p {
+    margin-bottom: 9px;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .skills-heading h2 {
+    font-size: clamp(1.9rem, 9vw, 2.8rem);
+    line-height: 1.05;
+  }
+
+  .skills-heading span {
+    max-width: 420px;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  /*
+   * Convert the absolute desktop layout into a normal
+   * vertical grid so that items cannot overlap.
+   */
+  .skills-desk {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 520px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 30px 16px;
+
+    overflow: visible;
+    border-width: 6px;
+    border-radius: 22px;
+  }
+
+  .desk-grid,
+  .desk-note,
+  .desk-label,
+  .desk-corner-card,
+  .desk-sparkle {
+    display: none;
+  }
+
+  .desk-item,
+  .desk-item-languages,
+  .desk-item-frontend,
+  .desk-item-backend,
+  .desk-item-database,
+  .desk-item-tools,
+  .desk-item-learning {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .desk-item img {
+    width: min(240px, 78vw);
+    height: 155px;
+    object-fit: contain;
+    filter: drop-shadow(5px 7px 0 rgba(69, 49, 29, 0.2));
+  }
+
+  /*
+   * Popup remains attached below its corresponding image.
+   * It opens when the item receives the is-active class.
+   */
+  .skill-popup,
+  .desk-item-languages .skill-popup,
+  .desk-item-frontend .skill-popup,
+  .desk-item-backend .skill-popup,
+  .desk-item-database .skill-popup,
+  .desk-item-tools .skill-popup,
+  .desk-item-learning .skill-popup {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+
+    box-sizing: border-box;
+    width: min(270px, 100%);
+    margin-top: 10px;
+    padding: 15px 16px;
+
+    transform: translateY(7px) scale(0.98);
+  }
+
+  .desk-item:hover .skill-popup,
+  .desk-item:focus-visible .skill-popup,
+  .desk-item.is-active .skill-popup {
+    transform: translateY(0) scale(1);
+  }
+
+  .skill-popup-title {
+    gap: 7px;
+    font-size: 0.78rem;
+  }
+
+  .skill-popup-line {
+    margin: 10px 0;
+  }
+
+  .skill-popup ul {
+    gap: 7px;
+  }
+
+  .skill-popup li {
+    font-size: 0.68rem;
+  }
+}
+
+/* ============================================================
+   SMALL PHONE
+   ============================================================ */
+
+@media (max-width: 480px) {
+  .skills-section {
+    padding: 60px 10px;
+  }
+
+  .skills-heading {
+    margin-bottom: 26px;
+    padding: 0 5px;
+  }
+
+  .skills-heading p {
+    font-size: 0.55rem;
+    letter-spacing: 0.13em;
+  }
+
+  .skills-heading h2 {
+    font-size: clamp(1.7rem, 9vw, 2.3rem);
+  }
+
+  .skills-heading span {
+    margin-top: 12px;
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .skills-desk {
+    gap: 20px;
+    width: calc(100% - 6px);
+    padding: 24px 12px;
+    border-width: 5px;
+    border-radius: 18px;
+  }
+
+  .desk-item img {
+    width: min(210px, 72vw);
+    height: 135px;
+  }
+
+  .skill-popup,
+  .desk-item-languages .skill-popup,
+  .desk-item-frontend .skill-popup,
+  .desk-item-backend .skill-popup,
+  .desk-item-database .skill-popup,
+  .desk-item-tools .skill-popup,
+  .desk-item-learning .skill-popup {
+    width: min(245px, 100%);
+    margin-top: 8px;
+    padding: 13px 14px;
+    border-radius: 12px;
+  }
+
+  .skill-popup-title {
+    font-size: 0.7rem;
+  }
+
+  .skill-popup-title span {
+    font-size: 0.8rem;
+  }
+
+  .skill-popup-line {
+    margin: 8px 0;
+  }
+
+  .skill-popup ul {
+    gap: 6px;
+  }
+
+  .skill-popup li {
+    font-size: 0.61rem;
+  }
+
+  .skill-popup li::before {
+    margin-right: 6px;
+  }
+}

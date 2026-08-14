@@ -1,0 +1,1203 @@
+/* ============================================
+   Achievements Section - Naina's Achievement Archive
+   ============================================ */
+
+/* ---- Section Container ---- */
+.achievements-section {
+  padding: 80px 20px 120px;
+  background: var(--bg-primary, #faf8f5);
+  min-height: 100vh;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+/* ---- Introduction ---- */
+.achievements-intro {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  text-align: center;
+  position: relative;
+}
+
+.achievements-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--achievement-gold, #B8860B);
+  text-transform: uppercase;
+  background: rgba(184, 134, 11, 0.1);
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.achievements-heading {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-primary, #1a170f);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.achievements-description {
+  font-size: 1.1rem;
+  color: var(--text-secondary, #555);
+  max-width: 600px;
+  margin: 0 auto 20px;
+  line-height: 1.7;
+}
+
+.achievements-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.achievements-handwritten {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--achievement-gold, #B8860B);
+  letter-spacing: 0.5px;
+}
+
+.achievements-arrow {
+  animation: achievements-bounce-down 2s ease-in-out infinite;
+}
+
+@keyframes achievements-bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ============================================
+   Archive Container
+   ============================================ */
+.archive-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ---- Journal ---- */
+.archive-journal {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  background: var(--achievement-paper, #f5efe6);
+  border-radius: 4px 20px 20px 4px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 4px 20px rgba(0, 0, 0, 0.05),
+    inset 0 -2px 10px rgba(0, 0, 0, 0.02);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  border: 1px solid rgba(26, 23, 15, 0.08);
+}
+
+/* ---- Paper Grain ---- */
+.archive-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.3;
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(26, 23, 15, 0.02) 0%, transparent 70%),
+    radial-gradient(ellipse at 80% 50%, rgba(26, 23, 15, 0.02) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(26, 23, 15, 0.008) 2px,
+      rgba(26, 23, 15, 0.008) 3px
+    );
+}
+
+/* ---- Journal Spine ---- */
+.archive-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(26, 23, 15, 0.08),
+    rgba(26, 23, 15, 0.15) 40%,
+    rgba(26, 23, 15, 0.2) 50%,
+    rgba(26, 23, 15, 0.15) 60%,
+    rgba(26, 23, 15, 0.08)
+  );
+  z-index: 2;
+  border-radius: 2px;
+}
+
+.archive-spine::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 60%;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(26, 23, 15, 0.15) 0px,
+    rgba(26, 23, 15, 0.15) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-radius: 4px;
+}
+
+/* ---- Pages ---- */
+.archive-page {
+  position: relative;
+  padding: 40px 35px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-page-left {
+  background: var(--achievement-paper, #f5efe6);
+  border-right: 1px solid rgba(26, 23, 15, 0.06);
+}
+
+.archive-page-right {
+  background: var(--achievement-paper, #f5efe6);
+}
+
+/* ---- Dotted Paper Lines ---- */
+.archive-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 20px 20px,
+    rgba(26, 23, 15, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  opacity: 0.5;
+}
+
+/* ---- Page Content ---- */
+.archive-page-content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Left Page Content ---- */
+.archive-chapter-number {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--achievement-gold, #B8860B);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-family: 'Courier New', monospace;
+}
+
+.archive-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--achievement-gold, #B8860B);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.archive-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary, #1a170f);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.archive-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #555);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.archive-achievements-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(184, 134, 11, 0.04);
+  border-radius: 8px;
+  border: 1px solid rgba(184, 134, 11, 0.08);
+}
+
+.archive-achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-achievement-icon {
+  font-size: 1.2rem;
+}
+
+.archive-achievement-label {
+  font-size: 0.65rem;
+  color: var(--text-secondary, #555);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.archive-achievement-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--achievement-gold, #B8860B);
+}
+
+.archive-note-section {
+  margin-bottom: 10px;
+}
+
+.archive-handwritten-label {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--achievement-gold, #B8860B);
+  margin-bottom: 2px;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: rgba(184, 134, 11, 0.3);
+  text-underline-offset: 3px;
+}
+
+.archive-note-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #555);
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 8px;
+  border-left: 2px solid rgba(184, 134, 11, 0.2);
+}
+
+.archive-detail-list {
+  margin: 8px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.archive-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #555);
+  line-height: 1.4;
+}
+
+.archive-detail-icon {
+  color: var(--achievement-gold, #B8860B);
+  font-size: 0.6rem;
+  margin-top: 3px;
+}
+
+.archive-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.archive-tech-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-primary, #1a170f);
+  background: rgba(184, 134, 11, 0.08);
+  padding: 2px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(184, 134, 11, 0.15);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.3px;
+}
+
+.archive-annotation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--achievement-gold, #B8860B);
+  font-style: italic;
+  padding: 6px 12px;
+  background: rgba(184, 134, 11, 0.05);
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.archive-annotation-icon {
+  font-size: 0.9rem;
+}
+
+/* ---- Right Page Content ---- */
+.archive-page-note {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--achievement-gold, #B8860B);
+  text-align: center;
+  padding: 6px;
+  background: rgba(184, 134, 11, 0.04);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(184, 134, 11, 0.06);
+}
+
+.archive-document-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 200px;
+}
+
+.archive-document-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(26, 23, 15, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.archive-document-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.archive-privacy-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 23, 15, 0.03);
+}
+
+.archive-privacy-blur {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+
+.archive-privacy-notice {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: var(--text-secondary, #555);
+  border: 1px solid rgba(26, 23, 15, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.archive-privacy-icon {
+  font-size: 0.8rem;
+}
+
+
+
+
+
+
+
+.archive-no-document {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 200px;
+}
+
+.archive-illustration-full {
+  width: 100%;
+  max-width: 200px;
+}
+
+.archive-no-document-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #555);
+  font-style: italic;
+  text-align: center;
+}
+
+.archive-links {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: var(--achievement-gold, #B8860B);
+  color: #fff;
+  border: none;
+}
+
+.archive-link:hover:not(:disabled) {
+  background: #9a7509;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(184, 134, 11, 0.3);
+}
+
+.archive-link:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.archive-link-icon {
+  font-size: 0.8rem;
+}
+
+.archive-signature {
+  margin-top: 8px;
+  text-align: right;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 0.7rem;
+  color: rgba(26, 23, 15, 0.3);
+  letter-spacing: 0.5px;
+}
+
+/* ---- Decorative Doodles ---- */
+.archive-doodle-left {
+  position: absolute;
+  bottom: 20px;
+  left: 15px;
+  opacity: 0.25;
+  z-index: 0;
+  pointer-events: none;
+  width: 100px;
+}
+
+.archive-doodle-right {
+  position: absolute;
+  bottom: 20px;
+  right: 15px;
+  opacity: 0.25;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.archive-doodle-illustration {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---- Archive Tabs ---- */
+.archive-tabs {
+  position: absolute;
+  right: -32px;
+  top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.archive-tab {
+  width: 28px;
+  height: 32px;
+  background: var(--achievement-paper, #f5efe6);
+  border: 1px solid rgba(26, 23, 15, 0.1);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-secondary, #555);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  padding: 0;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.archive-tab:hover {
+  background: rgba(184, 134, 11, 0.1);
+  transform: translateX(-2px);
+}
+
+.archive-tab-active {
+  background: var(--achievement-gold, #B8860B);
+  color: #fff;
+  border-color: var(--achievement-gold, #B8860B);
+  box-shadow: -2px 4px 12px rgba(184, 134, 11, 0.2);
+}
+
+.archive-tab-active:hover {
+  background: #9a7509;
+  transform: translateX(-2px);
+}
+
+/* ---- Progress Trail ---- */
+.archive-progress {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px 4px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(26, 23, 15, 0.06);
+}
+
+.archive-progress-track {
+  width: 120px;
+  height: 3px;
+  background: rgba(26, 23, 15, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.archive-progress-fill {
+  height: 100%;
+  background: var(--achievement-gold, #B8860B);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.archive-progress-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-secondary, #555);
+  font-family: 'Courier New', monospace;
+}
+
+/* ---- Navigation ---- */
+.archive-nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.archive-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 23, 15, 0.1);
+  background: var(--achievement-paper, #f5efe6);
+  color: var(--text-primary, #1a170f);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-nav-btn:hover:not(:disabled) {
+  background: var(--achievement-gold, #B8860B);
+  color: #fff;
+  border-color: var(--achievement-gold, #B8860B);
+  transform: scale(1.05);
+}
+
+.archive-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---- Page Turn Animation ---- */
+.archive-turning .archive-page-left {
+  animation: archive-page-turn-left 0.5s ease forwards;
+}
+
+.archive-turning .archive-page-right {
+  animation: archive-page-turn-right 0.5s ease forwards;
+}
+
+@keyframes archive-page-turn-left {
+  0% { opacity: 1; transform: rotateY(0); }
+  50% { opacity: 0.5; transform: rotateY(-2deg) scale(0.98); }
+  100% { opacity: 1; transform: rotateY(0); }
+}
+
+@keyframes archive-page-turn-right {
+  0% { opacity: 1; transform: rotateY(0); }
+  50% { opacity: 0.5; transform: rotateY(2deg) scale(0.98); }
+  100% { opacity: 1; transform: rotateY(0); }
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+.archive-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: archive-modal-fade 0.3s ease;
+}
+
+@keyframes archive-modal-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.archive-modal {
+  background: var(--bg-primary, #ffffff);
+  border-radius: 16px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  animation: archive-modal-slide 0.3s ease;
+}
+
+@keyframes archive-modal-slide {
+  0% { transform: translateY(30px) scale(0.95); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.archive-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(26, 23, 15, 0.06);
+}
+
+.archive-modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #1a170f);
+  margin: 0;
+}
+
+.archive-modal-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text-secondary, #555);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archive-modal-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-primary, #1a170f);
+}
+
+.archive-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: calc(90vh - 80px);
+}
+
+.archive-modal-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.archive-modal-privacy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  background: rgba(184, 134, 11, 0.06);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: var(--text-secondary, #555);
+  border: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+/* ============================================
+   Dark Mode
+   ============================================ */
+[data-theme="dark"] .achievements-section {
+  background: var(--bg-primary-dark, #0a0a0a);
+}
+
+[data-theme="dark"] .achievements-heading {
+  color: var(--text-primary-dark, #ffffff);
+}
+
+[data-theme="dark"] .achievements-description {
+  color: var(--text-secondary-dark, #aaa);
+}
+
+[data-theme="dark"] .archive-journal {
+  background: var(--achievement-paper-dark, #1e1a12);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .archive-page-left,
+[data-theme="dark"] .archive-page-right {
+  background: var(--achievement-paper-dark, #1e1a12);
+}
+
+[data-theme="dark"] .archive-title {
+  color: var(--text-primary-dark, #ffffff);
+}
+
+[data-theme="dark"] .archive-description,
+[data-theme="dark"] .archive-note-text,
+[data-theme="dark"] .archive-detail-item {
+  color: var(--text-secondary-dark, #bbb);
+}
+
+[data-theme="dark"] .archive-tech-tag {
+  background: rgba(184, 134, 11, 0.15);
+  border-color: rgba(184, 134, 11, 0.2);
+  color: var(--text-primary-dark, #ffffff);
+}
+
+[data-theme="dark"] .archive-annotation {
+  background: rgba(184, 134, 11, 0.1);
+}
+
+[data-theme="dark"] .archive-achievements-grid {
+  background: rgba(184, 134, 11, 0.06);
+  border-color: rgba(184, 134, 11, 0.12);
+}
+
+[data-theme="dark"] .archive-achievement-label {
+  color: var(--text-secondary-dark, #aaa);
+}
+
+[data-theme="dark"] .archive-tab {
+  background: var(--achievement-paper-dark, #1e1a12);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary-dark, #aaa);
+}
+
+[data-theme="dark"] .archive-tab-active {
+  background: var(--achievement-gold, #B8860B);
+  color: #fff;
+}
+
+[data-theme="dark"] .archive-nav-btn {
+  background: var(--achievement-paper-dark, #1e1a12);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary-dark, #ffffff);
+}
+
+[data-theme="dark"] .archive-nav-btn:hover:not(:disabled) {
+  background: var(--achievement-gold, #B8860B);
+  border-color: var(--achievement-gold, #B8860B);
+}
+
+[data-theme="dark"] .archive-progress {
+  background: rgba(30, 26, 18, 0.8);
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .archive-progress-label {
+  color: var(--text-secondary-dark, #aaa);
+}
+
+[data-theme="dark"] .archive-grain {
+  opacity: 0.1;
+}
+
+[data-theme="dark"] .archive-dots {
+  background-image: radial-gradient(
+    circle at 20px 20px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px
+  );
+}
+
+[data-theme="dark"] .archive-spine {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.06) 60%,
+    rgba(255, 255, 255, 0.02)
+  );
+}
+
+[data-theme="dark"] .archive-modal {
+  background: var(--bg-primary-dark, #1a1a1a);
+}
+
+[data-theme="dark"] .archive-modal-title {
+  color: var(--text-primary-dark, #ffffff);
+}
+
+[data-theme="dark"] .archive-modal-close:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .archive-modal-privacy {
+  background: rgba(184, 134, 11, 0.08);
+  border-color: rgba(184, 134, 11, 0.15);
+  color: var(--text-secondary-dark, #bbb);
+}
+
+[data-theme="dark"] .archive-privacy-blur {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .archive-privacy-notice {
+  background: rgba(30, 26, 18, 0.9);
+  color: var(--text-secondary-dark, #bbb);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .archive-doodle-illustration {
+  opacity: 0.5;
+}
+
+[data-theme="dark"] .archive-signature {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .achievements-arrow {
+    animation: none;
+  }
+  
+  .archive-turning .archive-page-left,
+  .archive-turning .archive-page-right {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .archive-tab,
+  .archive-nav-btn,
+  .archive-link{
+    transition: none;
+  }
+  
+  .archive-modal {
+    animation: none;
+  }
+  
+  .archive-modal-overlay {
+    animation: none;
+  }
+}
+
+/* ============================================
+   Responsive Design - Tablet
+   ============================================ */
+@media (max-width: 900px) {
+  .archive-journal {
+    min-height: 500px;
+    border-radius: 4px 12px 12px 4px;
+  }
+  
+  .archive-page {
+    padding: 30px 24px;
+    min-height: 420px;
+  }
+  
+  .archive-title {
+    font-size: 1.3rem;
+  }
+  
+  .archive-tabs {
+    right: -28px;
+    top: 40px;
+  }
+  
+  .archive-tab {
+    width: 24px;
+    height: 28px;
+    font-size: 0.5rem;
+  }
+  
+  .archive-achievements-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .archive-doodle-left,
+  .archive-doodle-right {
+    display: none;
+  }
+}
+
+/* ============================================
+   Responsive Design - Mobile
+   ============================================ */
+@media (max-width: 640px) {
+  .achievements-section {
+    padding: 40px 12px 80px;
+  }
+  
+  .achievements-heading {
+    font-size: 1.8rem;
+  }
+  
+  .achievements-description {
+    font-size: 0.95rem;
+  }
+  
+  .achievements-scroll-hint {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  /* Single page layout */
+  .archive-journal {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+  
+  .archive-spine {
+    display: none;
+  }
+  
+  .archive-page {
+    padding: 24px 18px;
+    min-height: auto;
+  }
+  
+  .archive-page-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(26, 23, 15, 0.06);
+  }
+  
+  .archive-page-right {
+    padding-top: 16px;
+  }
+  
+  .archive-title {
+    font-size: 1.2rem;
+  }
+  
+  .archive-achievements-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 8px;
+  }
+  
+  .archive-achievement-value {
+    font-size: 0.95rem;
+  }
+  
+  .archive-document-wrapper {
+    max-width: 220px;
+  }
+  
+  .archive-doodle-illustration {
+    max-width: 150px;
+  }
+  
+  .archive-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .archive-link {
+    justify-content: center;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+  
+  .archive-tabs {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 0 4px;
+    order: -1;
+  }
+  
+  .archive-tab {
+    width: 32px;
+    height: 28px;
+    border-radius: 4px 4px 0 0;
+    font-size: 0.6rem;
+    box-shadow: none;
+  }
+  
+  .archive-tab-active {
+    box-shadow: 0 -2px 8px rgba(184, 134, 11, 0.15);
+  }
+  
+  .archive-progress {
+    position: static;
+    transform: none;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.4);
+    justify-content: center;
+  }
+  
+  .archive-progress-track {
+    width: 80px;
+  }
+  
+  .archive-doodle-left,
+  .archive-doodle-right {
+    display: none;
+  }
+  
+  .archive-nav {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  
+  .archive-nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .archive-detail-list {
+    gap: 2px;
+  }
+  
+  .archive-detail-item {
+    font-size: 0.75rem;
+  }
+  
+  .archive-tech-stack {
+    gap: 4px;
+  }
+  
+  .archive-tech-tag {
+    font-size: 0.6rem;
+    padding: 2px 8px;
+  }
+  
+  .archive-modal {
+    max-width: 100%;
+    margin: 10px;
+    max-height: 95vh;
+  }
+  
+  .archive-modal-body {
+    padding: 16px;
+    max-height: calc(95vh - 70px);
+  }
+  
+  .archive-modal-privacy {
+    font-size: 0.7rem;
+    padding: 8px 12px;
+  }
+  
+  /* Dark mode mobile adjustments */
+  [data-theme="dark"] .archive-page-left {
+    border-bottom-color: rgba(255, 255, 255, 0.04);
+  }
+  
+  [data-theme="dark"] .archive-progress {
+    background: rgba(30, 26, 18, 0.6);
+  }
+}
+
+/* ---- Very Small Screens ---- */
+@media (max-width: 380px) {
+  .archive-page {
+    padding: 16px 12px;
+  }
+  
+  .archive-title {
+    font-size: 1rem;
+  }
+  
+  .archive-description,
+  .archive-note-text,
+  .archive-detail-item {
+    font-size: 0.8rem;
+  }
+  
+  .archive-achievements-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  
+  .archive-achievement-item {
+    gap: 6px;
+  }
+  
+  .archive-achievement-value {
+    font-size: 0.85rem;
+  }
+  
+  .archive-document-wrapper {
+    max-width: 180px;
+  }
+  
+  .archive-tech-stack {
+    gap: 3px;
+  }
+  
+  .archive-tech-tag {
+    font-size: 0.55rem;
+    padding: 2px 6px;
+  }
+  
+  .archive-tab {
+    width: 28px;
+    height: 24px;
+    font-size: 0.5rem;
+  }
+  
+  
+}
