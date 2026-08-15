@@ -77,8 +77,8 @@ const Projects = () => {
       ],
      
 
-      githubUrl: 'PASTE_KANBAN_GITHUB_LINK',
-      liveUrl: 'PASTE_KANBAN_LIVE_LINK',
+      githubUrl: 'https://github.com/Naina-Kesarwani/Kanban-Task-Manager',
+      liveUrl: 'https://kanban-task-manager-p314-n21jnk0xr-naina-kesarwanis-projects.vercel.app/login',
 
       doodleType: 'kanban'
     },

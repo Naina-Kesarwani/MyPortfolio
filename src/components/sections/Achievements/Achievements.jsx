@@ -2,10 +2,11 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import './Achievements.css';
 
 // Import achievement documents
-import classXIIMarksheet from '/sketch.png';
-import bcaResult from '/sketch.png';
-import debateCertificate from '/sketch.png';
-import internshipLetter from '/sketch.png';
+import classXIIMarksheet from '/classXIIMarksheet.png';
+import bcaResult from '/bcaResult.png';
+import debateCertificate from '/debateCertificate.png';
+import internshipLetter from '/internshipLetter.png';
+import Prerogative from '/prerogative.png';
 
 const Achievements = () => {
   const [activeChapter, setActiveChapter] = useState(0);
@@ -39,7 +40,7 @@ const Achievements = () => {
       ],
       technologies: ['Mathematics', 'Statistics', 'Programming Logic', 'AI Fundamentals'],
       documentLabel: 'View Academic Records',
-      documentImage: classXIIMarksheet,
+      documentImage: [classXIIMarksheet, bcaResult],
       documentAlt: 'Academic marksheets showing consistent performance',
       doodleTheme: 'academic',
       pageNote: 'The numbers tell a story of steady growth.'
@@ -112,11 +113,12 @@ const Achievements = () => {
         'Supported public relations and student outreach activities'
       ],
       technologies: ['Event Management', 'Public Relations', 'Team Coordination', 'Communication'],
-      documentLabel: '',
-      documentImage: null,
-      documentAlt: '',
+      documentLabel: 'View Community Certificate',
+      documentImage: Prerogative,
+      documentAlt: 'Prerogative Pointers community participation certificate',
       doodleTheme: 'leadership',
       pageNote: 'Connect • Coordinate • Communicate'
+
     }
   ];
 
@@ -455,7 +457,11 @@ const Achievements = () => {
                 <div className="archive-document-preview">
                   <div className="archive-document-wrapper">
                     <img
-                      src={achievements[activeChapter].documentImage}
+                      src={
+                        Array.isArray(achievements[activeChapter].documentImage)
+                          ? achievements[activeChapter].documentImage[0]
+                          : achievements[activeChapter].documentImage
+                      }
                       alt={achievements[activeChapter].documentAlt}
                       className="archive-document-image"
                       loading="lazy"
@@ -471,17 +477,7 @@ const Achievements = () => {
                     </div>
                   </div>
 
-                  {/* <button
-                    className="archive-view-document"
-                    onClick={() => openModal(
-                      achievements[activeChapter].documentImage,
-                      achievements[activeChapter].documentAlt
-                    )}
-                    aria-label={`View ${achievements[activeChapter].documentLabel}`}
-                  >
-                    <span className="archive-view-icon">📄</span>
-                    {achievements[activeChapter].documentLabel}
-                  </button> */}
+                 
                 </div>
               ) : (
                 <div className="archive-no-document">
@@ -605,13 +601,24 @@ const Achievements = () => {
               </button>
             </div>
             <div className="archive-modal-body">
-              <img
-                src={modalImage}
-                alt={modalAlt || 'Achievement document'}
-                className="archive-modal-image"
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="archive-modal-images">
+  {(Array.isArray(modalImage) ? modalImage : [modalImage]).map(
+    (image, index) => (
+      <img
+        key={`${image}-${index}`}
+        src={image}
+        alt={
+          Array.isArray(modalImage)
+            ? `${modalAlt || 'Achievement document'} ${index + 1}`
+            : modalAlt || 'Achievement document'
+        }
+        className="archive-modal-image"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  )}
+</div>
               <p className="archive-modal-privacy">
                 <span className="archive-privacy-icon">🔒</span>
                 This document contains personal information and is displayed for verification purposes only.
