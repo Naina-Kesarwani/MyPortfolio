@@ -756,12 +756,14 @@
   }
 
   .profile-card {
-    width: 92vw;
-    max-width: 360px;
-    padding: 20px 15px;
-    border-width: 3px;
-    border-radius: 16px;
+    width: 70vw;
+        max-width: 360px;
+        padding: 20px 15px;
+        border-width: 3px;
+        border-radius: 16px;
+        margin-right: 35px;
   }
+  
 
   .card-content {
     gap: 14px;
@@ -799,7 +801,7 @@
   }
 
   .hero-panel {
-    padding: 20px 14px 60px;
+    padding: 20px 0px 60px;
   }
 
   .hero-panel-heading {
