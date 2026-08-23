@@ -637,3 +637,24 @@
     display: block;
   }
 }
+
+@media (max-width: 768px) {
+  /* Hide the resume button in the top navbar */
+  .header-actions > .resume-btn {
+    display: none;
+  }
+
+  /* Show the resume button inside the mobile menu */
+  .mobile-social-icons .resume-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 1px solid #b8860b;
+    border-radius: 8px;
+    color: #b8860b;
+    text-decoration: none;
+  }
+}
