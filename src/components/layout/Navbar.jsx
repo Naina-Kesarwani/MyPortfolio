@@ -175,13 +175,14 @@ const Navbar = ({ hideOnHero = false }) => {
                 </a>
               ))}
               <a
-                href="/resume.pdf"
-                className="mobile-resume-btn"
-                download
-              >
-                <FaDownload size={14} />
-                <span>RESUME</span>
-              </a>
+  href="/resume.pdf"
+  className="resume-btn"
+  download="Naina_Kesarwani_Resume.pdf"
+  aria-label="Download Resume"
+>
+  <FaDownload size={14} className="resume-icon" />
+  <span>RESUME</span>
+</a>
             </div>
           </nav>
         </div>
@@ -231,14 +232,14 @@ const Navbar = ({ hideOnHero = false }) => {
             </div>
 
             <a
-              href="/resume.pdf"
-              className="resume-btn"
-              download
-              aria-label="Download Resume"
-            >
-              <FaDownload size={14} className="resume-icon" />
-              <span>RESUME</span>
-            </a>
+  href="/resume.pdf"
+  className="resume-btn"
+  download="Naina_Kesarwani_Resume.pdf"
+  aria-label="Download Resume"
+>
+  <FaDownload size={14} className="resume-icon" />
+  <span>RESUME</span>
+</a>
 
             <button
               type="button"
